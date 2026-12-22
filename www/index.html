@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>든든건설</title>
+<meta name="description" content="공사 단계와 견적에 들어가는 것을 먼저 보여드리는 건설 회사, 든든건설입니다.">
+<meta name="theme-color" content="#123c44">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;900&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+// 3D를 그릴 수 있고 데이터 절약을 켜지 않은 기기에서만 3D를 쓴다. 나머지는 그림을 보여준다.
+try { if (document.createElement('canvas').getContext('webgl2') && !(navigator.connection && navigator.connection.saveData)) document.documentElement.classList.add('d3'); } catch (e) {}
+</script>
+</head>
+<body>
+<!-- 소식 가운데 상태가 "맨 위"인 글의 제목이 여기 나옵니다. -->
+<a class="notice" id="notice" href="#news" hidden></a>
+<header><div class="w"><a class="logo" href="#top">든든건설</a><nav aria-label="주요 메뉴"><a href="#do">하는 공사</a><a href="#work">시공 사례</a><a href="#cost">공사비</a><a href="#news">소식</a><a href="#ask">상담</a></nav></div></header>
+<main id="top">
+
+<!-- 첫 화면: 3D 공사 현장은 src/scene.src.js 에서 고칩니다. 아래 네 단계의 글은 여기서 고칩니다. -->
+<div class="hero">
+  <img id="photo" src="site-1.jpg" alt="4층 건물을 짓고 있는 공사 현장">
+  <canvas id="cv" role="img" aria-label="타워크레인이 움직이는 공사 현장 3D 모형. 고른 단계까지 건물이 올라갑니다."></canvas>
+  <div class="copy"><h1>가려질 곳부터<br>제대로 짓습니다</h1><p>벽을 덮고 나면 볼 수 없는 철근과 방수까지 사진으로 남겨 드립니다.</p><a class="b" href="#ask">공사 상담하기</a></div>
+  <button class="dark" id="dark" type="button" aria-pressed="false">밤 풍경 보기</button>
+  <div class="dock">
+    <div class="tabs" role="group" aria-label="공사 단계 고르기" hidden><button type="button" aria-pressed="false">터 파기</button><button type="button" aria-pressed="true">뼈대</button><button type="button" aria-pressed="false">외벽</button><button type="button" aria-pressed="false">준공</button></div>
+    <div class="panels" aria-live="polite">
+      <div><b>1~2개월째</b><dl><dt>하는 일</dt><dd>흙막이를 세우고 땅을 판 뒤 기초 철근을 깝니다.</dd><dt>건축주가 볼 것</dt><dd>땅에서 나온 물이나 암반이 있으면 공사비가 달라집니다.</dd></dl></div>
+      <div class="on"><b>3~5개월째</b><dl><dt>하는 일</dt><dd>한 층씩 철근을 엮고 콘크리트를 부어 굳힙니다.</dd><dt>건축주가 볼 것</dt><dd>콘센트와 배관 자리는 콘크리트를 붓기 전에 정합니다.</dd></dl></div>
+      <div><b>6~8개월째</b><dl><dt>하는 일</dt><dd>벽돌을 쌓고 창을 달고 옥상에 방수를 합니다.</dd><dt>건축주가 볼 것</dt><dd>벽돌과 창틀 색은 주문하기 전에 실물로 고릅니다.</dd></dl></div>
+      <div><b>9~10개월째</b><dl><dt>하는 일</dt><dd>비계를 걷고 마당을 깐 뒤 준공 검사를 받습니다.</dd><dt>건축주가 볼 것</dt><dd>함께 돌아보며 고칠 곳을 적고 다 고친 뒤 넘겨드립니다.</dd></dl></div>
+    </div>
+    <p class="note">4층 상가주택을 예로 든 일정입니다. 땅과 날씨에 따라 달라집니다.</p>
+  </div>
+</div>
+
+<section class="w do" id="do"><h2>이런 공사를 합니다</h2><ul>
+  <li><h3>새로 짓기</h3><p>단독주택, 상가주택, 사무실을 땅 파는 일부터 준공까지 맡습니다.</p><a href="#ask" data-kind="새로 짓기">상담하기</a></li>
+  <li><h3>늘려 짓기</h3><p>층을 올리거나 옆으로 넓힙니다. 지금 건물이 무게를 견디는지 먼저 확인합니다.</p><a href="#ask" data-kind="늘려 짓기">상담하기</a></li>
+  <li><h3>고쳐 짓기</h3><p>뼈대는 두고 외벽과 창, 배관을 바꿉니다. 벽을 열어본 뒤 달라질 수 있는 금액도 미리 적습니다.</p><a href="#ask" data-kind="고쳐 짓기">상담하기</a></li>
+</ul></section>
+
+<!-- 시공 사례: private/menu-news.xlsx 가 있으면 그 내용으로 바뀝니다. 없을 때만 여기 적힌 것이 나옵니다. -->
+<section class="work" id="work"><div class="w"><h2>시공 사례</h2><p class="lead">보여드리는 방식을 설명하려고 만든 가상의 건물입니다.</p><div class="cases" id="cases">
+  <figure><img src="work-1.jpg" alt="붉은 벽돌 상가주택" width="800" height="1000" loading="lazy"><figcaption><h3>붉은 벽돌 상가주택</h3><p>지상 4층. 1층은 가게, 위층은 살림집</p></figcaption></figure>
+  <figure><img src="work-2.jpg" alt="마당 있는 단독주택" width="800" height="1000" loading="lazy"><figcaption><h3>마당 있는 단독주택</h3><p>지상 2층. 밝은 벽돌과 옥상 화단</p></figcaption></figure>
+  <figure><img src="work-3.jpg" alt="골목 안 사옥" width="800" height="1000" loading="lazy"><figcaption><h3>골목 안 사옥</h3><p>지상 3층. 회색 벽돌과 1층 카페</p></figcaption></figure>
+</div></div></section>
+
+<!-- 공사비: 실제 견적서와 같게 고치세요. -->
+<section class="cost" id="cost"><div class="w">
+  <h2>평당 얼마로는<br>답하지 않습니다</h2>
+  <p class="lead">같은 넓이라도 땅의 모양, 지하가 있는지, 창의 크기, 차가 들어올 길에 따라 금액이 크게 달라집니다. 도면을 보고 항목마다 수량과 단가를 적어 드립니다.</p>
+  <div class="two">
+    <div><h3>견적서에 들어가는 것</h3><ul><li>비계, 울타리, 크레인</li><li>철근, 거푸집, 콘크리트</li><li>벽돌, 창, 단열, 방수</li><li>전기, 수도, 난방 공사</li><li>현장 관리와 보험료</li><li>폐기물 처리와 준공 청소</li></ul></div>
+    <div><h3>따로 준비하실 것</h3><ul><li>설계비와 감리비</li><li>측량과 땅속 조사</li><li>전기, 수도, 가스를 끌어오는 비용</li><li>취득세 같은 세금</li><li>에어컨, 가구, 간판</li><li>이웃 건물 조사 비용</li></ul></div>
+  </div>
+  <p class="change">공사 중에 금액이 바뀌는 일이 생기면 그 일을 시작하기 전에 바뀌는 금액과 까닭을 적어 드리고 확인을 받습니다.</p>
+</div></section>
+
+<section class="w step" id="step"><h2>상담부터 입주까지</h2><ol>
+  <li><h3>상담</h3><p>땅의 주소와 짓고 싶은 건물을 듣습니다. 설계 전이어도 괜찮습니다.</p></li>
+  <li><h3>현장 보기</h3><p>길의 너비와 땅의 높낮이, 옆 건물과의 거리를 잽니다.</p></li>
+  <li><h3>견적</h3><p>도면을 보고 항목별로 적습니다. 빠진 항목도 따로 표시합니다.</p></li>
+  <li><h3>계약</h3><p>공사 기간, 돈을 내는 때, 하자 보수 기간을 계약서에 적습니다.</p></li>
+  <li><h3>공사</h3><p>매주 사진과 다음 주에 할 일을 보내드립니다.</p></li>
+  <li><h3>준공과 인계</h3><p>도면과 설비 설명서, 벽 속 사진을 묶어 드립니다.</p></li>
+</ol></section>
+
+<!-- 자주 묻는 것: 실제로 지킬 수 있는 약속만 남기세요. -->
+<section class="after" id="after"><div class="w two"><h2>짓고 나서도<br>전화 받습니다</h2><div class="faq">
+  <details open><summary>하자 보수는 얼마 동안 해 주나요?</summary><p>뼈대, 방수, 창, 타일처럼 공사 종류마다 기간이 다릅니다. 법에서 정한 기간을 바탕으로 종류별 기간을 표로 만들어 계약서에 붙입니다.</p></details>
+  <details><summary>비가 새면 어떻게 하나요?</summary><p>젖은 곳과 창밖을 사진으로 찍어 보내주세요. 찾아가서 새는 곳을 확인하고, 고친 뒤 물을 뿌려 다시 봅니다.</p></details>
+  <details><summary>건축주가 직접 지을 수는 없나요?</summary><p>연면적이 200㎡를 넘는 건물은 건설사업자가 지어야 합니다. 더 작아도 다가구주택이나 공동주택처럼 맡겨야 하는 건물이 있으니 먼저 구청에 확인하세요.</p></details>
+  <details><summary>공사 중에 현장에 가 봐도 되나요?</summary><p>됩니다. 안전모가 필요하니 오시기 전에 전화 주세요. 콘크리트를 붓기 전날에 오시면 철근을 직접 볼 수 있습니다.</p></details>
+</div></div></section>
+
+<!-- 소식: private/menu-news.xlsx 가 있으면 그 내용으로 바뀝니다. details 한 덩어리가 글 하나입니다. -->
+<section class="news" id="news"><div class="w two"><h2>소식</h2><div>
+  <details><summary>겨울에는 콘크리트 치는 날을 따로 정합니다<span>12월 18일</span></summary><p>기온이 많이 내려가는 날에는 콘크리트를 치지 않고 다음 날로 미룹니다. 미룬 날은 일정표에 적어 보내드립니다.</p></details>
+  <details><summary>봄에 시작하려면 겨울에 도면을 봅니다<span>12월 3일</span></summary><p>설계와 허가에 시간이 걸립니다. 땅만 있어도 상담할 수 있습니다.</p></details>
+</div></div></section>
+
+<!-- 문의: 보내는 일은 contact.php 가 합니다. -->
+<section class="ask" id="ask"><div class="w two">
+  <div><h2>어디에 무엇을<br>지으시나요?</h2><p class="lead">땅의 주소와 넓이만 적어도 됩니다. 확인하고 전화드립니다.</p></div>
+  <div>
+    <form id="form" method="post" action="contact.php">
+      <label>이름<input name="name" maxlength="40" autocomplete="name" required></label>
+      <label>전화번호<input type="tel" name="phone" maxlength="20" autocomplete="tel" inputmode="tel" required></label>
+      <label class="wide">메일 주소 (메일로 답을 받을 때만)<input type="email" name="email" maxlength="100" autocomplete="email" inputmode="email"></label>
+      <label class="wide">필요한 공사<select name="kind" id="kind"><option>새로 짓기</option><option>늘려 짓기</option><option>고쳐 짓기</option><option>하자 보수</option><option>그 밖의 문의</option></select></label>
+      <label class="wide">내용<textarea name="message" placeholder="땅 주소, 넓이, 짓고 싶은 층수, 시작하고 싶은 때" maxlength="3000" required></textarea></label>
+      <div class="trap" aria-hidden="true"><label>비워 두세요<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="token">
+      <!-- 받는 항목, 이유, 보관 기간은 동의를 받을 때 꼭 알려야 하는 내용입니다. 기간은 실제에 맞게 고치세요. -->
+      <label class="agree wide"><input type="checkbox" name="agree" value="1" required><span>답변을 위해 이름, 전화번호, 메일 주소(적은 경우), 문의 내용을 받고 답변 뒤 3개월 안에 지우는 데 동의합니다.</span></label>
+      <p class="say bad wide" id="say" role="alert" hidden></p>
+      <button class="b wide" type="submit">상담 신청하기</button>
+    </form>
+    <div class="done" id="done" tabindex="-1" hidden><h3>상담 신청이 접수됐습니다.<br>접수 번호는 <span id="number"></span>번입니다.</h3><p>적어주신 전화번호나 메일로 답을 드립니다. 답이 없으면 이 번호를 전화로 알려주세요.</p><button class="b" id="again" type="button">다른 문의 쓰기</button></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="w"><b>든든건설</b><p>건설업 등록번호 00-0000 (예시)</p><p>홈페이지 예시를 위한 가상의 회사입니다. 시공 사례의 건물도 실제 건물이 아닙니다.</p></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
