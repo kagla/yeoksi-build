@@ -6,7 +6,12 @@
 <title>든든건설</title>
 <meta name="description" content="공사 단계와 견적에 들어가는 것을 먼저 보여드리는 건설 회사, 든든건설입니다.">
 <meta name="theme-color" content="#123c44">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;900&display=swap">
+<!-- 화면에 쓰는 글자만 담은 작은 글꼴. 여기에 없는 글자는 아래 인터넷 글꼴에서 불러온다. -->
+<link rel="preload" href="fonts/title.woff2?v=71d16b32" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/title2.woff2?v=a7636f90" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/title3.woff2?v=70f2bca8" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;900&display=swap" media="print">
+<script>addEventListener('load', function () { setTimeout(function () { document.querySelectorAll('link[media=print]').forEach(function (l) { l.media = 'all'; }); }, 0); });</script>
 <link rel="stylesheet" href="style.css">
 <script>
 // 3D를 그릴 수 있고 데이터 절약을 켜지 않은 기기에서만 3D를 쓴다. 나머지는 그림을 보여준다.
